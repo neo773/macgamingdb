@@ -4,6 +4,7 @@ import { X } from 'lucide-react';
 import { Picture } from 'macgamingdb-ui/display/Picture';
 import { trackEvent } from '@/modules/analytics/utils/trackEvent';
 import { CROSSOVER_SALE } from '@/modules/promotion/constants/CROSSOVER_SALE';
+import { CrossOverSaleCountdown } from '@/modules/promotion/components/CrossOverSaleCountdown';
 import { useIsCrossOverSalePromotionVisible } from '@/modules/promotion/hooks/useIsCrossOverSalePromotionVisible';
 import { dismissCrossOverSalePromotion } from '@/modules/promotion/utils/dismissCrossOverSalePromotion';
 
@@ -33,14 +34,16 @@ export const CrossOverSaleBanner = () => {
           className="size-6 shrink-0 rounded-md"
         />
         <p className="text-gray-300">
-          <span className="font-semibold text-cyan-300">75% off CrossOver</span>
+          <span className="font-semibold text-cyan-300">
+            75% off<span className="hidden sm:inline"> CrossOver</span>
+          </span>
           <span className="hidden sm:inline">
             {' '}
             · Unlock {CROSSOVER_SALE.playableGameCount}+ Windows games on your
             Mac
           </span>
-          <span className="text-gray-500"> · Today only</span>
         </p>
+        <CrossOverSaleCountdown />
         <a
           href={CROSSOVER_SALE.storeUrl}
           target="_blank"

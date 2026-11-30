@@ -11,11 +11,12 @@ import {
 } from 'macgamingdb-ui/feedback/Dialog';
 import { trackEvent } from '@/modules/analytics/utils/trackEvent';
 import { CROSSOVER_SALE } from '@/modules/promotion/constants/CROSSOVER_SALE';
+import { CrossOverSaleCountdownPanel } from '@/modules/promotion/components/CrossOverSaleCountdownPanel';
 import { useIsCrossOverSalePromotionVisible } from '@/modules/promotion/hooks/useIsCrossOverSalePromotionVisible';
 import { dismissCrossOverSalePromotion } from '@/modules/promotion/utils/dismissCrossOverSalePromotion';
 
 const SELLING_POINTS = [
-  `${CROSSOVER_SALE.crossOverPlayablePercent}% of CrossOver reports are playable, vs ${CROSSOVER_SALE.parallelsPlayablePercent}% on Parallels`,
+  `${CROSSOVER_SALE.crossOverPlayablePercent}% of CrossOver reports rate games playable or better`,
   'No Windows license, no virtual machine',
   'Runs on your Mac, no cloud streaming',
 ];
@@ -65,7 +66,7 @@ export const CrossOverSalePopup = () => {
             <div>
               <p className="text-sm font-semibold text-white">CrossOver</p>
               <p className="text-xs font-semibold uppercase tracking-wider text-cyan-300">
-                Cyber Monday · 75% off today
+                Cyber Monday · 75% off
               </p>
             </div>
           </div>
@@ -86,7 +87,11 @@ export const CrossOverSalePopup = () => {
             ))}
           </ul>
 
-          <div className="mt-5 flex flex-col gap-2">
+          <div className="mt-5">
+            <CrossOverSaleCountdownPanel />
+          </div>
+
+          <div className="mt-3 flex flex-col gap-2">
             <Button size="lg" className="w-full" asChild>
               <a
                 href={CROSSOVER_SALE.storeUrl}
@@ -108,7 +113,7 @@ export const CrossOverSalePopup = () => {
             </Button>
           </div>
 
-          <p className="mt-4 text-xs text-gray-500">
+          <p className="mt-4 text-center text-xs text-gray-500">
             *Affiliate link. Supports this site &amp; Mac gaming through
             CodeWeavers&apos; contributions to Wine.
           </p>
