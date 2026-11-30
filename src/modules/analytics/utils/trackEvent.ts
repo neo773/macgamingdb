@@ -22,7 +22,8 @@ type AnalyticsEvent =
         action: 'start-trial' | 'send-to-mac' | 'copy-code';
       };
     }
-  | { name: 'steam-library-link-click' };
+  | { name: 'steam-library-link-click' }
+  | { name: 'crossover-sale-click'; data: { source: 'popup' | 'banner' } };
 
 export const trackEvent = (event: AnalyticsEvent) => {
   if (typeof window === 'undefined') return;
