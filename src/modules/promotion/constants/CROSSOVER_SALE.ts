@@ -5,5 +5,4 @@ export const CROSSOVER_SALE = {
   bannerDismissedStorageKey: 'crossover-cyber-monday-2026-banner-dismissed',
   playableGameCount: 900,
   crossOverPlayablePercent: 83,
-  parallelsPlayablePercent: 70,
 } as const;

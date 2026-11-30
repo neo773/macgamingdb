@@ -1,10 +1,19 @@
 import { useSyncExternalStore } from 'react';
-import { CROSSOVER_SALE } from '@/modules/promotion/constants/CROSSOVER_SALE';
+import { computeSecondsUntilSaleEnds } from '@/modules/promotion/utils/computeSecondsUntilSaleEnds';
 import { type CrossOverSalePromotionParams } from '@/modules/promotion/types/CrossOverSalePromotionParams';
+
+const SALE_END_CHECK_INTERVAL_MILLISECONDS = 1000;
 
 const subscribe = (callback: () => void) => {
   window.addEventListener('storage', callback);
-  return () => window.removeEventListener('storage', callback);
+  const intervalId = window.setInterval(
+    callback,
+    SALE_END_CHECK_INTERVAL_MILLISECONDS,
+  );
+  return () => {
+    window.removeEventListener('storage', callback);
+    window.clearInterval(intervalId);
+  };
 };
 
 const getServerSnapshot = () => false;
@@ -13,7 +22,7 @@ export const useIsCrossOverSalePromotionVisible = ({
   dismissedStorageKey,
 }: CrossOverSalePromotionParams) => {
   const getSnapshot = () => {
-    const isSaleOver = Date.now() >= CROSSOVER_SALE.endsAt;
+    const isSaleOver = computeSecondsUntilSaleEnds() === 0;
     if (isSaleOver) return false;
     return localStorage.getItem(dismissedStorageKey) !== 'true';
   };
