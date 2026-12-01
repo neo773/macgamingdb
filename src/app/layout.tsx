@@ -3,8 +3,6 @@ import { TRPCProvider } from '@/modules/trpc/components/TRPCProvider';
 import { Toaster } from 'macgamingdb-ui/feedback/Toaster';
 import Script from 'next/script';
 import { BackgroundGradient } from '@/modules/layout/components/BackgroundGradient';
-import { CrossOverSaleBanner } from '@/modules/promotion/components/CrossOverSaleBanner';
-import { CrossOverSalePopup } from '@/modules/promotion/components/CrossOverSalePopup';
 import './tailwind.css';
 
 export const metadata: Metadata = {
@@ -46,9 +44,7 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => {
       <meta name="google-adsense-account" content="ca-pub-4009451848051361" />
       <body className="font-sans dark">
         <BackgroundGradient />
-        <CrossOverSaleBanner />
         <TRPCProvider>{children}</TRPCProvider>
-        <CrossOverSalePopup />
         <Toaster />
       </body>
       {/* <!-- Cloudflare Web Analytics --> */}
