@@ -13,6 +13,7 @@ import {
 import { type DrizzleDB } from '../../../database/drizzle';
 import * as schema from '../../../database/schema';
 import { REVIEW_ACCOUNT_EMAIL, REVIEW_ACCOUNT_OTP } from './auth.const';
+import { rejectUndeliverableEmail } from './reject-undeliverable-email.util';
 
 const generateAppleClientSecret = async (): Promise<string> => {
   const teamId = process.env.APPLE_TEAM_ID!;
@@ -89,6 +90,14 @@ export const BetterAuthClient = async (
       deleteUser: {
         enabled: true,
       },
+    },
+    advanced: {
+      ipAddress: {
+        ipAddressHeaders: ['cf-connecting-ip', 'x-forwarded-for'],
+      },
+    },
+    hooks: {
+      before: rejectUndeliverableEmail,
     },
     plugins: [
       expo(),

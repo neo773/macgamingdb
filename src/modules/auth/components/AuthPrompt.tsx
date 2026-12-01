@@ -41,10 +41,17 @@ export const AuthPrompt = ({
     setError(null);
 
     try {
-      await authClient.signIn.magicLink({
+      const { error: signInError } = await authClient.signIn.magicLink({
         email,
         callbackURL: window.location.href,
       });
+
+      if (signInError) {
+        setError(
+          signInError.message ?? 'Something went wrong. Please try again.',
+        );
+        return;
+      }
 
       trackEvent({ name: 'signup-requested' });
 
