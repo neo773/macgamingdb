@@ -4,7 +4,6 @@ import { magicLink } from 'better-auth/plugins/magic-link';
 import { bearer } from 'better-auth/plugins/bearer';
 import { emailOTP } from 'better-auth/plugins/email-otp';
 import { expo } from '@better-auth/expo';
-import { Resend } from 'resend';
 import { SignJWT, importPKCS8 } from 'jose';
 import {
   MacGamingDBMagicLinkEmail,
@@ -13,6 +12,7 @@ import {
 import { type DrizzleDB } from '../../../database/drizzle';
 import * as schema from '../../../database/schema';
 import { REVIEW_ACCOUNT_EMAIL, REVIEW_ACCOUNT_OTP } from './auth.const';
+import { sendAuthEmailOrThrow } from './send-auth-email.util';
 
 const generateAppleClientSecret = async (): Promise<string> => {
   const teamId = process.env.APPLE_TEAM_ID!;
@@ -90,6 +90,11 @@ export const BetterAuthClient = async (
         enabled: true,
       },
     },
+    advanced: {
+      ipAddress: {
+        ipAddressHeaders: ['cf-connecting-ip', 'x-forwarded-for'],
+      },
+    },
     plugins: [
       expo(),
       // Mobile session tokens: sign-in responses carry `set-auth-token`,
@@ -105,15 +110,7 @@ export const BetterAuthClient = async (
             return;
           }
 
-          if (process.env.NODE_ENV !== 'production') {
-            console.log(`Sending OTP to ${email}: ${otp}`);
-            return;
-          }
-          const resend = new Resend(process.env.RESEND_API_KEY);
-
-          await resend.emails.send({
-            from: 'MacGamingDB <hello@macgamingdb.app>',
-            replyTo: 'support@macgamingdb.app',
+          await sendAuthEmailOrThrow({
             to: email,
             subject: `${otp} is your MacGamingDB verification code`,
             text: [
@@ -128,15 +125,7 @@ export const BetterAuthClient = async (
       }),
       magicLink({
         sendMagicLink: async ({ email, url }) => {
-          if (process.env.NODE_ENV !== 'production') {
-            console.log(`Sending magic link to ${email} with url ${url}`);
-            return;
-          }
-          const resend = new Resend(process.env.RESEND_API_KEY);
-
-          await resend.emails.send({
-            from: 'MacGamingDB <hello@macgamingdb.app>',
-            replyTo: 'support@macgamingdb.app',
+          await sendAuthEmailOrThrow({
             to: email,
             subject: 'Log in to MacGamingDB with this magic link',
             react: MacGamingDBMagicLinkEmail({ magicLink: url }),
